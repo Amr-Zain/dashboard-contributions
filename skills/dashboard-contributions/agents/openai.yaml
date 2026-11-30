@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dashboard Contributions"
+  short_description: "Build and edit dashboard resources and workflows"
+  default_prompt: "Use $dashboard-contributions to trace this screen, choose an existing pattern, and implement the change."
