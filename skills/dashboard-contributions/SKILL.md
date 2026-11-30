@@ -35,6 +35,8 @@ Open the reference that matches the task:
 | Add a CRUD, modify an operation, or register a page                        | [CRUD and routes](references/crud-and-routes.md)                   |
 | Choose fields, form layout, validation, options, or upload behavior        | [Forms and fields](references/forms-and-fields.md)                 |
 | Choose columns, list layouts, filters, inspectors, or detail sections      | [Tables and detail views](references/tables-and-detail-views.md)   |
+| Wire commands, contextual forms, bulk actions, or state transitions        | [Actions and workflows](references/actions-and-workflows.md)       |
+| Build an overview or follow a complete dashboard feature                   | [Dashboard overviews](references/dashboard-overviews.md)           |
 | Audit current support, evaluate UX and code, or write a contribution guide | [Review and documentation](references/review-and-documentation.md) |
 
 ### 3. Carry the change through the normal user flow

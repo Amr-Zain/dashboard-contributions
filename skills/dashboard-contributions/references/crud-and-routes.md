@@ -70,3 +70,6 @@ restricted actor.
 For a multi-record reassignment instead, use a contextual action that explicitly
 owns eligibility, confirmation, and partial failure behavior. A bulk mutation
 needs a contract for either selected IDs or the whole filtered result.
+
+Use the [actions and workflows guide](actions-and-workflows.md) for placement,
+confirmation, execution, and recovery.
