@@ -5,50 +5,52 @@ description: Create, edit, and review dashboard CRUDs, forms, tables, detail vie
 
 # Dashboard contributions
 
-Use the current project's conventions and working examples. Establish the user
-task, the data and operations it needs, and which roles can access each surface.
-A schema, component export, or planned feature only establishes its own
-capability. Trace the running app's wiring to establish what users can access.
+## Agent workflow
 
-## Find the entry point
+### 1. Trace the entry point
 
-- For an edit, start at the visible route or action. Follow its route or registry
-  into the resolved page, then through its form, column or detail definition
-  and the query or mutation adapter. Check wrapper defaults, factory output,
-  overrides and permissions before editing a shared definition.
-- For an addition, find the closest working example in the same app. Check the
-  API's identifiers, supported operations, list filters, ordering, pagination,
-  payloads, and errors. Wire only the surfaces and actions required by the task.
-- Prefer an existing resource host for a standard list or single-record save.
-  Use a named renderer, action or content slot for a local extension. Use a
-  custom page for independent queries, saves, or a workflow that needs control
-  over state and layout. Keep other surfaces on their existing entry points.
+Identify the target app, resource, operation, and actor. Read the project's
+instructions and find the closest working screen. For an edit, start with the
+visible route or action and follow it to the resolved component or generated
+resource. Trace the definition, renderer, query or command, API adapter, and
+adjacent tests. Check calculated defaults, registry overrides, and conditional
+surfaces that a source search for the visible label could miss.
 
-## Choose forms, tables and details by task
+Record the identifier type, field and list request shapes, permission gates, and
+expected destination after success. For multiple dashboard apps, check each
+app's host and actual consumers before assuming they share features.
 
-| Task                         | Selection criteria                                                                                                                                                                                                                                                                                   |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Edit fields                  | Use visible choices for a small set, a select for compact browsing, and a searchable picker for large relationships. Store the API identifier and display a readable label. Use text for formatted identifiers, numeric input for arithmetic, and date or datetime according to the API's precision. |
-| Organize a form              | Use a page for long edits, drafts or a shareable route. Use a dialog for a short focused action. Group related fields into sections or tabs and use a wizard when steps have a meaningful order.                                                                                                     |
-| Create or edit a record      | Trace defaults, saved-value hydration, validation, payload mapping and success navigation separately for create and edit. Check omission versus clearing, retained uploads, field errors, failed retries and duplicate-submit prevention.                                                            |
-| Choose list columns          | Lead with a stable record identity. Pick fields that users compare, use readable labels for statuses, and make frequently reused identifiers copyable when permitted. Use exact units, currency and time precision. Give links and actions clear labels.                                             |
-| Choose a list presentation   | Use a table for cross-record comparison and cards or a compact list for identity-first browsing. Preserve search, filtering and selected state where the app supports it. Check whether sorting, totals, export and bulk actions apply to loaded rows or the full result.                            |
-| Create or edit a detail view | Use an inspector for quick context and a dedicated route for deep links, related records or substantial actions. Lead with identity, status and key facts. Group related information and leave workflow decisions in the capability that owns them.                                                  |
+### 2. Choose the smallest working composition
 
-When documenting available options, distinguish those actually used by each app
-from shared types, direct component APIs, and features that require host or
-backend support. Include rarely used controls and columns with their tradeoffs.
-Cite a real consumer when one exists. For an option with no observed consumer,
-name the scope searched and point to the contract or renderer.
+Use the existing resource host for standard list and single-record saves. Use
+a named renderer, action, or content slot for a local extension. Move to a
+custom page when the task needs independent queries or saves, ordered mutations,
+or a dedicated workflow. Preserve the existing route and surrounding lifecycle
+when a hosted custom section or page can express the change.
 
-## Complete the change
+Open the reference that matches the task:
 
-For new CRUDs, trace authorization, route or registry registration, API mapping,
-labels/navigation and query invalidation through each operation. For edits, check
-existing data, deep links, other callers and the normal save or cancel destination.
-Hidden controls alone cannot enforce access.
+| Task                                                                       | Reference                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Add a CRUD, modify an operation, or register a page                        | [CRUD and routes](references/crud-and-routes.md)                   |
+| Choose fields, form layout, validation, options, or upload behavior        | [Forms and fields](references/forms-and-fields.md)                 |
+| Choose columns, list layouts, filters, inspectors, or detail sections      | [Tables and detail views](references/tables-and-detail-views.md)   |
+| Audit current support, evaluate UX and code, or write a contribution guide | [Review and documentation](references/review-and-documentation.md) |
 
-Select checks that exercise the affected entry point. Cover the relevant
-permission states, pending and failure recovery, reload/back behavior, narrow
-screens, supported locales and keyboard interaction. Keep source inspection and
-automated evidence distinct from behavior verified in a live session.
+### 3. Carry the change through the normal user flow
+
+For implementation, follow the data from the persisted record into the UI and
+back through the adapter. Check create and edit separately. Keep public IDs,
+permission boundaries, established payloads, and query keys stable unless the
+task changes them. Apply revalidation or invalidation to every affected view.
+For a review or documentation task, follow the same path in source and explain
+the actual behavior with evidence.
+
+### 4. Verify and report
+
+Run the project's closest relevant checks. Verify permission states, loading and
+error recovery, and persisted results through the affected entry point where
+possible. Check keyboard, narrow screens, and supported directions or locales
+when layout or interaction changes. Report source findings, tests, and live
+verification with their actual coverage. Include meaningful assumptions or
+remaining gaps.

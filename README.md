@@ -5,6 +5,24 @@ Claude Code, and Google Antigravity to create, edit, or review dashboard CRUDs,
 forms, tables, detail views, and workflows. It follows the conventions of the
 project you open.
 
+## Agent instructions and guides
+
+Open [SKILL.md](skills/dashboard-contributions/SKILL.md) to see the workflow
+the agent follows. It traces the current route, chooses a working pattern,
+implements or reviews the requested change, and verifies the outcome. The
+clients use the same instructions and load the relevant reference for the task.
+
+| Guide                                                                                             | What it covers                                                                        |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [CRUD and routes](skills/dashboard-contributions/references/crud-and-routes.md)                   | Find the responsible module, add a resource, and edit an existing operation.          |
+| [Forms and fields](skills/dashboard-contributions/references/forms-and-fields.md)                 | Choose controls, layouts, option sources, validation, uploads, and edit behavior.     |
+| [Tables and detail views](skills/dashboard-contributions/references/tables-and-detail-views.md)   | Choose columns, filter and sort scope, inspectors, detail routes, and workflow pages. |
+| [Review and documentation](skills/dashboard-contributions/references/review-and-documentation.md) | Trace current app usage, evaluate UX and code, and document with evidence.            |
+
+[agents/openai.yaml](skills/dashboard-contributions/agents/openai.yaml) supplies
+the Codex display name and example prompt. The agent workflow is in
+[SKILL.md](skills/dashboard-contributions/SKILL.md).
+
 ## Install
 
 You need access to this private GitHub repository.
@@ -46,7 +64,9 @@ cp -R skills/dashboard-contributions "$HOME/.gemini/config/skills/"
   [Antigravity skills documentation](https://antigravity.google/docs/skills)
 
 To update these copies, pull the latest changes in the clone and run the same
-copy commands again.
+copy commands again. For an existing Codex install, copy the updated skill folder
+into the same skills directory where you installed it. Copy the full folder so
+the references travel with `SKILL.md`.
 
 ### Claude on the web
 
