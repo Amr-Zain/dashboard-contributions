@@ -73,3 +73,6 @@ needs a contract for either selected IDs or the whole filtered result.
 
 Use the [actions and workflows guide](actions-and-workflows.md) for placement,
 confirmation, execution, and recovery.
+
+Use the [verification guide](verification.md) to check each affected operation
+with curl before building and through the normal UI after implementation.

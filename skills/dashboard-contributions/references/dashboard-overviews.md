@@ -39,3 +39,6 @@ permission.
 Use the [CRUD](crud-and-routes.md), [forms](forms-and-fields.md),
 [tables and detail](tables-and-detail-views.md), and
 [actions](actions-and-workflows.md) guides for the work at each step.
+
+Use the [verification guide](verification.md) to check the API, browser flow,
+RTL layout, and icons for each affected surface.

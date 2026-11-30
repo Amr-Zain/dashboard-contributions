@@ -20,7 +20,15 @@ Record the identifier type, field and list request shapes, permission gates, and
 expected destination after success. For multiple dashboard apps, check each
 app's host and actual consumers before assuming they share features.
 
-### 2. Choose the smallest working composition
+### 2. Verify the API and baseline UI
+
+Before implementing API-backed UI, run the affected requests with curl using
+the intended actor and safe fixtures. Reproduce the existing UI flow in a
+browser when it exists. Confirm the contract before building on it. Follow
+[dashboard verification](references/verification.md) for requests, fixtures,
+and how to report unavailable checks.
+
+### 3. Choose the smallest working composition
 
 Use the existing resource host for standard list and single-record saves. Use
 a named renderer, action, or content slot for a local extension. Move to a
@@ -39,7 +47,7 @@ Open the reference that matches the task:
 | Build an overview or follow a complete dashboard feature                   | [Dashboard overviews](references/dashboard-overviews.md)           |
 | Audit current support, evaluate UX and code, or write a contribution guide | [Review and documentation](references/review-and-documentation.md) |
 
-### 3. Carry the change through the normal user flow
+### 4. Carry the change through the normal user flow
 
 For implementation, follow the data from the persisted record into the UI and
 back through the adapter. Check create and edit separately. Keep public IDs,
@@ -48,11 +56,10 @@ task changes them. Apply revalidation or invalidation to every affected view.
 For a review or documentation task, follow the same path in source and explain
 the actual behavior with evidence.
 
-### 4. Verify and report
+### 5. Verify and report
 
-Run the project's closest relevant checks. Verify permission states, loading and
-error recovery, and persisted results through the affected entry point where
-possible. Check keyboard, narrow screens, and supported directions or locales
-when layout or interaction changes. Report source findings, tests, and live
-verification with their actual coverage. Include meaningful assumptions or
-remaining gaps.
+Run the project's relevant automated checks. Exercise each affected CRUD and
+action through its real browser entry point, then confirm writes by rereading
+the API. Check loading, error recovery, permissions, narrow screens, keyboard
+operation, supported LTR and RTL locales, and icon behavior. Record observed
+curl and UI outcomes separately and identify any unverified case.

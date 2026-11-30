@@ -12,14 +12,15 @@ the agent follows. It traces the current route, chooses a working pattern,
 implements or reviews the requested change, and verifies the outcome. The
 clients use the same instructions and load the relevant reference for the task.
 
-| Guide                                                                                             | What it covers                                                                                         |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| [CRUD and routes](skills/dashboard-contributions/references/crud-and-routes.md)                   | Find the responsible module, add a resource, and edit an existing operation.                           |
-| [Forms and fields](skills/dashboard-contributions/references/forms-and-fields.md)                 | Choose controls, layouts, option sources, validation, uploads, and edit behavior.                      |
-| [Tables and detail views](skills/dashboard-contributions/references/tables-and-detail-views.md)   | Choose columns, filter and sort scope, inspectors, detail routes, and workflow pages.                  |
-| [Actions and workflows](skills/dashboard-contributions/references/actions-and-workflows.md)       | Choose and wire commands, forms, confirmations, bulk operations, and state transitions.                |
-| [Dashboard overviews](skills/dashboard-contributions/references/dashboard-overviews.md)           | Build summary pages and follow one feature from the overview through list, edit, detail, and approval. |
-| [Review and documentation](skills/dashboard-contributions/references/review-and-documentation.md) | Trace current app usage, evaluate UX and code, and document with evidence.                             |
+| Guide                                                                                             | What it covers                                                                                           |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [CRUD and routes](skills/dashboard-contributions/references/crud-and-routes.md)                   | Find the responsible module, add a resource, and edit an existing operation.                             |
+| [Forms and fields](skills/dashboard-contributions/references/forms-and-fields.md)                 | Choose controls, layouts, option sources, validation, uploads, and edit behavior.                        |
+| [Tables and detail views](skills/dashboard-contributions/references/tables-and-detail-views.md)   | Choose columns, filter and sort scope, inspectors, detail routes, and workflow pages.                    |
+| [Actions and workflows](skills/dashboard-contributions/references/actions-and-workflows.md)       | Choose and wire commands, forms, confirmations, bulk operations, and state transitions.                  |
+| [Dashboard overviews](skills/dashboard-contributions/references/dashboard-overviews.md)           | Build summary pages and follow one feature from the overview through list, edit, detail, and approval.   |
+| [Dashboard verification](skills/dashboard-contributions/references/verification.md)               | Prove the API contract with curl before building the UI, then verify browser CRUD flows, RTL, and icons. |
+| [Review and documentation](skills/dashboard-contributions/references/review-and-documentation.md) | Trace current app usage, evaluate UX and code, and document with evidence.                               |
 
 [agents/openai.yaml](skills/dashboard-contributions/agents/openai.yaml) supplies
 the Codex display name and example prompt. The agent workflow is in
