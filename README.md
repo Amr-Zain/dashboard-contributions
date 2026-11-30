@@ -1,27 +1,68 @@
 # Dashboard Contributions
 
-Use this Codex skill to create, edit, and review dashboard CRUDs, forms, tables,
-detail views, and workflow pages. It follows the conventions and working examples
-of the project you open in Codex.
+Use the same [Agent Skill](skills/dashboard-contributions/SKILL.md) in Codex,
+Claude Code, and Google Antigravity to create, edit, or review dashboard CRUDs,
+forms, tables, detail views, and workflows. It follows the conventions of the
+project you open.
 
-## Install in Codex
+## Install
 
-In Codex, run:
+You need access to this private GitHub repository.
+
+### Codex
+
+Enter this in Codex:
 
 ```text
 $skill-installer install https://github.com/Amr-Zain/dashboard-contributions/tree/main/skills/dashboard-contributions
 ```
 
-For a private repository, install using an account with repository access. If
-the skill does not appear after installation, restart Codex.
+Then use `$dashboard-contributions`. If it does not appear, restart Codex.
+[Codex skills documentation](https://learn.chatgpt.com/docs/build-skills)
+
+### Claude Code and Google Antigravity
+
+Clone the repository once. Run the copy commands for the clients you use:
+
+```sh
+git clone https://github.com/Amr-Zain/dashboard-contributions.git
+cd dashboard-contributions
+
+# Claude Code
+mkdir -p "$HOME/.claude/skills"
+cp -R skills/dashboard-contributions "$HOME/.claude/skills/"
+
+# Google Antigravity
+mkdir -p "$HOME/.gemini/config/skills"
+cp -R skills/dashboard-contributions "$HOME/.gemini/config/skills/"
+```
+
+- **Claude Code** — start a session in your dashboard project and enter
+  `/dashboard-contributions` followed by your task.
+  [Claude Code skills documentation](https://code.claude.com/docs/en/skills)
+- **Antigravity App and CLI** — use `/dashboard-contributions` with your task.
+  In the standalone IDE, check **Customizations** and ask the agent to use
+  `dashboard-contributions` in your prompt.
+  [Antigravity skills documentation](https://antigravity.google/docs/skills)
+
+To update these copies, pull the latest changes in the clone and run the same
+copy commands again.
+
+### Claude on the web
+
+Download [dashboard-contributions.zip](https://github.com/Amr-Zain/dashboard-contributions/releases/latest/download/dashboard-contributions.zip)
+and upload it under **Customize → Skills → Upload a skill**. Enable the skill
+and ask Claude to use it in your prompt.
+[Claude skills documentation](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 ## Use it in a project
 
-```text
-Use $dashboard-contributions to add a status filter to this dashboard list.
-```
+Try a specific task like “Use dashboard-contributions to add a status filter
+to this dashboard list.” The skill traces the existing screen, chooses a
+compatible pattern, and checks the affected route, data, and permissions.
 
-The skill traces the existing screen, chooses a compatible pattern, and checks
-the affected route, data and permissions. The [skill instructions](skills/dashboard-contributions/SKILL.md)
-describe the workflow. The [optional agent metadata](skills/dashboard-contributions/agents/openai.yaml)
-defines its display name and starter prompt.
+For a project-scoped install, copy the skill folder to `.agents/skills/`
+for Codex and Antigravity, or `.claude/skills/` for Claude Code, from the
+project root. [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills),
+[Claude Code](https://code.claude.com/docs/en/skills), and
+[Antigravity](https://antigravity.google/docs/skills) document these locations.
