@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dashboard Contributions — Loopo"
+  short_description: "Build App Starter Loopo schemas and dashboard workflows"
+  default_prompt: "Use $dashboard-contributions-loopo to trace this dashboard feature and implement it through the existing Loopo schema engines."
