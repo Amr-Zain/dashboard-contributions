@@ -134,3 +134,31 @@ Run the project's Ingot `audit_ui` against touched UI if available, fix
 findings, and state if the tool was unavailable. Static token/accessibility
 checks supplement it; they do not prove a clean visual audit. No credentials
 or MCP server setup are bundled with this skill.
+
+## Checks for demo-style work
+
+- **Local data.** The demo saves to browser storage under its own key. Use
+  **Reset demo data** to restore the seed. Demo behavior is not evidence about
+  an API, so report it as local.
+- **Lists.** Load each linked URL (`?status=`, `?only[...]`, `?linked=`) and
+  reload it. Check that the banner clears the link, that status tabs show only
+  the statuses that occur, and that bulk actions refuse a selection with an
+  ineligible record and change nothing.
+- **Record pages.** No fact appears twice. A pending record shows its facts
+  first. "View all" keeps `?related=` across Back, and "View all in the list"
+  opens the same scope in the list. The inspector shows the same lead and
+  collections as the full page.
+- **Forms.** Saving an unchanged record changes nothing. Clearing a value saves
+  an empty value. Locked fields refuse changes in both the form and the store.
+  A draft is restored after a remount, discarded on request, dropped after a
+  save or a status change, and kept after a failed save.
+- **Analytics.** Invalid search values are dropped. A comparison is hidden when
+  the earlier window is incomplete. A percentage change is hidden for small
+  bases. Dated and current figures are labelled.
+- **Tests.** Pure rules modules (`demo-*.test.ts`) cover sums, partitions,
+  boundaries and eligibility. Page tests check that Arabic output has no Eastern
+  Arabic digits. Run the dashboard's `typecheck`, `lint`, `test` and `build`,
+  then `pnpm examples:check` for schema JSON and `pnpm docs:check` after
+  Markdown changes.
+- **Browser.** Check `/demo` and the touched pages in EN and AR, at desktop and
+  narrow widths, in light and dark, with the keyboard, and with reduced motion.

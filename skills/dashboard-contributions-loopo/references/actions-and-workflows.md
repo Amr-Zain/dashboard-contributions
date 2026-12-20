@@ -83,3 +83,36 @@ headers/cells, keep card action icons aligned with selection, and isolate
 events from row/card inspection. A view action opens its surface immediately
 and loads through the resource-view controller; it is read-only and must not
 be sent through a mutation executor.
+
+## Demo action patterns (BRD demo)
+
+- **A pure guard per state.** `availableDemoActions(moduleId, record)` in
+  `demo-data.ts` maps a type and status to the allowed action IDs and checks
+  record data (for example, settle requires a confirmed payment). Every surface
+  (row, inspector bar, record header, board card, finance queue) asks this
+  function. An action that is not allowed is not drawn, and the finance page
+  says why it is missing (`unavailableActionReason`).
+- **The store enforces the same rules.** `requiresReason` on an action is
+  checked again in the command, which throws "A reason is required". Workflow
+  policy and validation live in the data or command module, never in route
+  modules.
+- **Input before a command.** An action with `requiresReason`, or one listed in
+  `ACTIONS_WITH_INPUT`, opens a `Dialog`. It shows a summary of the record
+  (title, ID, owner, the relevant amount, the last digits of a bank account)
+  above a one-field `SchemaFormWorkspace`. A `workflowFields` table picks that
+  field: a reply, a transfer or receipt reference, or a reason. The demo builds
+  this dialog itself because of the summary; for a plain form use
+  `SchemaFormDialog`. Show errors inside the dialog and show success as a toast.
+- **Keep closing overlays mounted.** Pass `open={Boolean(pending)}` and read the
+  content from `useLastValue(pending)` (`@repo/ui/lib/use-last-value`), so
+  the exit animation keeps its text.
+- **Destructive actions.** Delete uses an `AlertDialog` that names the
+  consequence and notes that the change is recorded in the audit log.
+- **Decisions that need evidence.** Approval in the review inbox is enabled only
+  after "I checked the evidence" is ticked. Rejection needs a non-empty reason,
+  which quick chips can fill. A short submit lock prevents a double commit.
+  There is no single-key approve shortcut, and shortcuts are ignored while the
+  user is typing or an overlay is open. After a decision, the tick resets, the
+  next item is selected and an `aria-live` message is announced. A stage board
+  card does not offer Approve, because the evidence is in the inbox.
+  See [workflow pages](workflow-pages.md).

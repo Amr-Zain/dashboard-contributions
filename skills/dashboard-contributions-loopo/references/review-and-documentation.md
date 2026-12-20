@@ -58,7 +58,10 @@ Compare the serializable contract, engine implementation, runtime host checks,
 app registry, schema consumers, and adjacent tests. Report shared-only features
 separately from those available in generated CRUD or exercised by a demo.
 A preserved legacy template is a visual reference, not evidence of new engine
-support. Likewise, source or unit tests do not establish API/browser outcomes.
+support. Demo documentation can drift from code: one demo doc names a
+shared figure function that no longer exists. Grep for every symbol before you
+quote it in a guide or a skill. The BRD demo shows local patterns; it is not
+evidence that an API supports them. Likewise, source or unit tests do not establish API/browser outcomes.
 
 When extending an interface, update its owning package guide and
 `docs/dashboard/{README,patterns}.md` as appropriate. Include the capability
