@@ -158,3 +158,101 @@ when raw serialization is useful. Prefer semantic fields, timeline, history,
 media, attachment, and audit nodes to raw JSON. Copyable identifiers copy the
 displayed permitted value, including masking. An attachment reference is not
 an automatic download or backend lookup.
+
+## Local list pattern (BRD demo)
+
+Where the base ships the BRD administration demo
+(`apps/dashboard/src/features/demo/`), use `demo-workspace.tsx` as the reference
+for a `SchemaListWorkspace` over local records. Check the current file before
+copying; these are patterns, not BRD rules to reuse.
+
+- **One pure table JSON, adjusted per module in TS.** `schemas/demo.table.json`
+  holds the shared columns and defaults. Each module spreads it, sets its own
+  `id`, title, columns, filters, toolbar and explorer, then validates the result
+  with `tableDefinitionSchema.parse`. Functions such as `hrefResolver` and
+  `rowActionsResolver` are attached in TS and never stored in JSON.
+- **Work out display values before the table.** Rows carry `cells.*` values and
+  eligibility flags (`canApprove`, `canRead`) so that columns stay built-in types:
+  `entity` (with `imagePath`, `hrefResolver`), `copy` (with `dir: "ltr"`),
+  `status` (tones, icons, labels), `badge`, `currency` (with `align: "end"`),
+  `date` with a subtitle, `progress` with `maxPath`, and `tags` with
+  `maxVisible`. Add a custom `cellRenderers` entry only when no built-in type can
+  show the value.
+- **Router links.** Wrap the workspace in `DataTableLinkProvider` with the app's
+  `AppLink`, so entity and link cells navigate without a full reload.
+- **Toolbar.** Use `variant: "filters-tabs"` with search, count, sort, view mode,
+  density, saved views, reset and active filters. Show status tabs only for
+  statuses that are in the rows or in the URL, because an unused status only
+  makes the tab row wider. Build single-select `facetedFilters`
+  (`multiple: false`) from the values that occur. Leave out list summary cards
+  (`demo.md`) even though the engine supports them.
+- **Remembered settings.** The table remembers view and density for every table,
+  and columns and page size by table `id`. It never remembers search, filters,
+  sort, page or selection; saved views hold those. A link's `view` wins over the
+  remembered value without replacing it. Do not rebuild this in a page.
+- **Row actions.** Keep the default. The table uses icon buttons while every
+  record has at most three visible actions that all have icons, and one "…" menu
+  otherwise. Give each action an icon that explains it, and never reuse an icon
+  within one table. The demo keeps that map in `demo-actions.ts`. Set
+  `presentation` only when a table must break this rule.
+- **Selection and bulk.** Selection is off in the JSON and turned on per module
+  in TS. Bulk actions use `scope: "bulk"`, `execute: { type: "handler" }` and
+  `disabledWhen` on `selectedRecords.*.<flag>`. The handler checks every
+  selected record again and changes nothing if any is ineligible. Export builds
+  a CSV with a BOM and localized headers. Copy writes the references, one per
+  line. Report success with a toast and failure with a page alert.
+- **Linked scopes in the URL.** The route's `validateSearch` accepts `status`,
+  `only` (field filters), `linked` and `selected`. `status` and `only` become
+  `initialFilterValues`, with `fields.` prefixed to field keys. `linked` narrows
+  the rows before the list receives them and shows a "Linked to X" banner that
+  clears it. Give the list frame a `key` built from these values so that a new
+  URL remounts it with clean state.
+- **Related records sheet.** `DemoRelatedSheet` lists one kind of related record
+  at a time. It has search, facets that appear only when they would split the
+  rows, sort, status tabs with counts, a Clear button and "Show more" paging.
+  Only the open kind is in the URL (`?related=`), so Back from a linked record
+  reopens it. "View all in the list" hands the same scope to the full list
+  through `linked`, `status` and `only`. A relationship must be a real reference,
+  never a shared status or city.
+- **Inspector.** Pass `renderInspector` for the record body and
+  `renderInspectorActions` for its action bar (Full details, workflow actions,
+  Edit). Rows and card Inspect controls share them. Use `inspectorMode="sheet"`
+  for lists inside a narrow drawer.
+- **Loading.** A list route returns no custom skeleton and uses the shared list
+  loading state. A custom page registers a skeleton that matches its layout
+  (`demoPageSkeleton` in `demo-skeletons.tsx`, called from `router-pending.tsx`).
+
+## Record overview pages (BRD demo)
+
+Use a `.view.json` for a standard resource detail. When what people open a
+record for depends on its type, the demo composes the page instead, in
+`demo-record-page.tsx` with `DetailPage.Split` and `DetailHeaderCompound` from
+`@repo/dashboard-ui/detail-kit`. Its anatomy:
+
+- **Header.** It holds the copyable ID, a title with `copyValue`, a status badge,
+  the allowed actions, an Edit link, a "more" menu (export, delete) and the stage
+  track.
+- **Lead.** A pure function, `demoRecordLead(data, moduleId, record)`, decides
+  per type what answers the question the page is opened for. Examples are the
+  photo and price for a listing, the receipt for an order, both sides of the
+  money for a deal, and the balance left for a withdrawal. It returns figures,
+  facts, meters, sums and the fields it covers. The panel only draws it.
+- **Each fact once.** `recordView` collects the fields that the lead, the direct
+  links and the side dates already show. The details section skips them and
+  merges sections of two facts or fewer. The inspector preview calls the same
+  `recordView` and draws the same parts in one column.
+- **Order.** A record waiting for a decision shows its facts first. Any other
+  record shows the newest rows of up to three linked collections first, picked
+  from a per-type priority table, with "View all" opening the related sheet. A
+  rejected, suspended or cancelled record shows its reason as an alert.
+- **Side column.** It names the people and records involved, each with a role
+  (Buyer, Seller), followed by the timeline or dates and a count for every
+  linked collection. Leave the side column out when it would be empty.
+- **Stages and history.** `demoStages` returns `done`, `current`, `upcoming` or
+  `stopped` for each step of the module's path. A terminal status off the path
+  becomes `stopped` where the record left it. The track renders nothing for
+  fewer than two stages and shows only the current name on phones. A timeline
+  event shows a date only when the record has one.
+- **Locks in tests.** `demo-record-page.test.tsx` checks that Arabic output
+  has no Eastern Arabic digits, and that the preview opens the same related
+  sheet as the page.

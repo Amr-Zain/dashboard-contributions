@@ -117,3 +117,90 @@ motion. These operations edit the draft, not an independently saved child API.
 An `object` field uses `object.fields`, optional `columns`, `surface`, and
 `collapsible`. See the two apps' Loopo form schemas, especially the all-fields,
 Product Editor, Shipping Method, Article Editor, and payout settings examples.
+
+### Engine behavior to rely on
+
+These rules describe `@repo/forms` after its refactor (see
+`docs/dashboard/forms-refactor.md` and `packages/forms/README.md` where present).
+Check that they still hold before you depend on them:
+
+- **One check before a save.** It covers the schema and the custom rules of
+  every visible field at any depth, including tabs and steps that are not open
+  and repeater rows. Hidden fields are skipped. Save is never disabled because
+  the form is invalid: each press checks everything again and shows the reason.
+- **Actions.** `visibleWhen`, `disabledWhen` and `confirmation` apply to submit
+  actions too, and they are checked again when the action runs. An action with a
+  `permission` stays hidden until `registry.authorize` allows it, and the server
+  must check the permission as well. Enter presses the first visible submit
+  action; in a wizard it opens the next step.
+- **Uploads.** Submit, reset, Next and "Discard draft" wait for running uploads.
+  An upload result is applied to the value the form holds when it arrives.
+- **Dates.** A pair uses an `afterField` or `beforeField` rule. The picker and
+  the validator share the same pairing, and both work inside a row.
+- **Hidden values.** `clearWhenHidden` and the effects run until the values
+  settle, also inside rows and objects. Hosts and drafts are notified once.
+- **Drafts.** `FormDraftBoundary` is the only draft lifecycle. A definition opts
+  in with `draft: { key }`. A host that passes `onDraftReset` owns the draft
+  itself. `useDraftSaveGate` keeps the draft until the host confirms the save.
+  Drafts drop sensitive values and local files. Mount one `FormDraftProvider`
+  and one `FormDraftBar` for the app area.
+- **Overlays.** `SchemaFormDialog`, `Sheet`, `Drawer` and `BottomDrawer` accept
+  every `SchemaForm` prop and guard unsaved changes. Do not rebuild headers,
+  scrolling or dirty-state guards in an app action.
+- **Paths.** Inside the package, paths use brackets (`items[0].title`). Convert a
+  dotted server error key at the boundary, so that `tags.0` or `title.ar`
+  appears on its input.
+
+### Demo form patterns (BRD demo)
+
+The demo's create and edit pages (`demo-form-page.tsx`,
+`demo-form-definitions.ts`, `demo-form-fields.ts`, `demo-form-codec.ts`) show how
+to build a schema form for each module in TS and still validate it as a contract:
+
+- **Builders, then parse.** `schemas/demo.form.json` is only a stub. A small kit
+  (`kit()`, which returns `chips`, `picker`, `cards`, `money`, `percent`,
+  `slider`, `localized`, `photos`, `files`, `note`, `widget` and others) builds
+  the sections for each module, mode, record and locale. The result goes through
+  `formDefinitionSchema.parse`. The definition `id` includes the record status.
+- **Layout.** It uses `presentation.type: "cards"`, `sectionLayout: "split"`,
+  `columnRatio: "8:4"` and `actionsPlacement: "sticky"`. The main fields go in
+  `column: "start"` and context in `column: "end"`. Live side panels (account
+  contact, package terms, a balance `PillMeter`, a money split recomputed from
+  the current sliders) are `custom` widgets registered in `registry.widgets`.
+  Static guidance is a `callout` widget, which may have `visibleWhen`.
+- **Choosing a control** (tests lock these in):
+  - Fixed short sets and statuses use `radio` with `variant: "badge"` and a
+    `tone` and `icon` for each option. A status is never a select.
+  - Choices that need a description use `radio` with `variant: "cards"`.
+  - Linked records and lists an administrator can extend (cities, categories,
+    roles, document types) use `combobox` or `multi-select`. Keep a stored value
+    as an option even when it is no longer active.
+  - Every rate is `percentage` with `variant: "slider"` and min and max rules.
+    Bounded durations are `slider` with a `slider.unit`. Money is `currency`
+    with an explicit code and precision. Counts are `number` with `step: 1`.
+  - Bilingual text is `multi-language` with each language's `direction` and the
+    UI locale as `defaultLanguage`. `registry.translateText` provides an
+    explicit Translate action; translation never runs on blur.
+  - Dependent lists use `options: { type: "dependent" }` with
+    `clearFieldsOnChange` and `clearWhenHidden`.
+- **Status and reasons.** Offer only the states allowed on create. If only one
+  state is possible, submit it without asking. A required reason textarea
+  appears when the chosen status is Rejected or Suspended.
+- **Codec.** `readDemoRecordFields` and `writeDemoRecordFields` convert between
+  a record and form values in one place. An emptied control overwrites the
+  stored value (`value ?? ""`), and zero stays zero. A test saves every
+  unchanged seed record and expects no change. Create leaves identity, price
+  and parties empty on purpose. New records take their rates and deadlines from
+  platform settings; existing records keep their own.
+- **Locked fields.** Fields that a workflow state freezes (an auction's terms
+  after it starts) get `disabled` in the form, and the store rejects the change
+  as well.
+- **Cross-record rules.** Rules that need other records (a unique phone, a
+  duplicate city in a repeater, an amount within the balance) are named
+  `custom` resolvers in `registry.validators`, optionally limited with `when`.
+  Shared money rules live in a pure module (`demo-brd.ts`) that forms, record
+  pages and seed data all use.
+- **Drafts.** The draft key is `<area>:<module>:<record id|new>`. A draft
+  belongs to the status it was written in, so a workflow action invalidates it.
+  The page rethrows a failed save so that the draft stays. A test checks the
+  restored badge and that "Discard draft" goes back to the saved value.

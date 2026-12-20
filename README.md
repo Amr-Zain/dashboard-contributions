@@ -29,6 +29,13 @@ and previous release archive remain available.
   identifiers, authorized actions, analytics, and pure-SVG Loopo charts.
 - React 19 composition, existing primitives and blocks, `--fu-*` tokens,
   meaningful icons, EN/AR, RTL, loading stability, and relevant verification.
+- Patterns from the BRD administration demo: local lists with linked URL
+  scopes and related-record sheets, record overview pages that show each fact
+  once, forms built in TS with codecs and drafts, guarded actions with reasons
+  and evidence, workflow pages (review inbox, stage board, finance, settings),
+  and honest overview and analytics figures.
+- Current forms engine behavior: one check before every save, action
+  permissions, upload ordering, date pairs, and a single draft lifecycle.
 
 The entrypoint loads only task-relevant references. All clients use the same
 skill instructions; `agents/openai.yaml` adds Codex UI metadata. No API keys,
